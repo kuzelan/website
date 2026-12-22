@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:kuzelan.org:research:overview",
+      "displayName": "Kuzelan operating system research",
+      "type": "application/ld+json",
+      "representativeQueries": [
+        "What is Kuzelan exploring with reusable operating system services?",
+        "What does the Kuzelan WebAssembly builder demonstrate?",
+        "Where can I check the scope of Kuzelan's proofs and seL4 replay?"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "ResearchProject",
+        "name": "Kuzelan",
+        "url": "https://kuzelan.org/",
+        "sameAs": "https://github.com/kuzelan/kuzelan",
+        "description": "Kuzelan is an open-source research project exploring how to build an operating system from reusable services.",
+        "subjectOf": [
+          { "@type": "WebPage", "name": "Interactive system builder", "url": "https://kuzelan.org/#builder" },
+          { "@type": "DigitalDocument", "name": "Project guide", "url": "https://kuzelan.org/llms.txt" },
+          { "@type": "TechArticle", "name": "Data privacy proof", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/verification/M1.md" },
+          { "@type": "TechArticle", "name": "seL4 proof replay", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/verification/M2.7.md" },
+          { "@type": "TechArticle", "name": "Research roadmap", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/ROADMAP.md" }
+        ]
+      }
+    }
+  ]
+}

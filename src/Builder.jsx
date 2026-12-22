@@ -10,12 +10,15 @@ import { PlusIcon } from '@phosphor-icons/react/Plus';
 import { XIcon } from '@phosphor-icons/react/X';
 import { PlayIcon } from '@phosphor-icons/react/Play';
 import {apps,services,layers,check,notebookLink} from './recipes.js';
+import {createModelInput} from './modelInput.js';
 
 
 export function Builder({header}) {
   const canvas=useRef(null);
   const [model,setModel]=useState(null);
   const [painted,setPainted]=useState(false);
+  const [requested,setRequested]=useState(false);
+  const [input]=useState(()=>createModelInput(()=>setRequested(true)));
   const labels=useRef([]);
   const [unavailable,setUnavailable]=useState(false);
   const [turned,setTurned]=useState(false);
@@ -29,27 +32,36 @@ export function Builder({header}) {
   const linked=notebookLink(recipe,chosen);
   const info=layers[focus] || services[focus];
 
+  // On touch devices the existing poster is the initial view. Avoid creating
+  // a GPU context when someone just reads the page or scrolls to Project.
   useEffect(()=>{
+    if(!window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) setRequested(true);
+  },[]);
+  useEffect(()=>{
+    if(!requested) return;
     const node=canvas.current;
-    if(!node.getContext('webgl2',{alpha:true,antialias:true})) {
-      setUnavailable(true);
-      return;
-    }
     let cancelled=false;
     let stack;
     import('./stack.js').then(({createStack})=>{
       if(cancelled) return;
+      if(!node.getContext('webgl2',{alpha:true,antialias:true})) {
+        setUnavailable(true);
+        return;
+      }
       stack=createStack(node,setFocus,setTurned,(i,percent)=>{
         labels.current[i].style.top=percent+'%';
-      },()=>setPainted(true));
+      },()=>{
+        input.ready(stack);
+        setPainted(true);
+      });
       setModel(stack);
     }).catch(error=>{
       if(cancelled) return;
       console.error('Could not start the interactive model',error);
       setUnavailable(true);
     });
-    return ()=>{cancelled=true;stack?.dispose();};
-  },[]);
+    return ()=>{cancelled=true;input.reset();stack?.dispose();};
+  },[requested,input]);
   useEffect(()=>{
     model?.update(chosen,compact,focus,linked);
   },[chosen,compact,focus,linked,model]);
@@ -61,7 +73,7 @@ export function Builder({header}) {
     if(next==='home'){
       setApp('photo');
       setChosen(['storage','reply']);
-      model?.rotate(0);
+      input.send('rotate',0);
     }
   }
   function toggle(id){
@@ -71,16 +83,18 @@ export function Builder({header}) {
   function rotate(event){
     if(event.key==='ArrowLeft' || event.key==='ArrowRight'){
       event.preventDefault();
-      model?.rotate(event.key==='ArrowLeft'?-.32:.32);
+      input.send('rotate',event.key==='ArrowLeft'?-.32:.32);
     }
-    if(event.key==='Home') model?.rotate(0);
+    if(event.key==='Home') input.send('rotate',0);
   }
 
   return <section id="builder" className="builder" tabIndex={-1} aria-label="Interactive system builder" onKeyDown={event=>{
     if(event.key==='Escape') focus?setFocus(null):go(mode==='report'?'build':'home');
   }}>
     {header}
-    <div className="workspace">
+    <div className="workspace" onClickCapture={event=>{
+      if(event.target.closest('button')) setRequested(true);
+    }}>
       <section className="story" aria-live="polite">
         {info ? <div className="inspect">
           <button className="exit" onClick={()=>setFocus(null)}><XIcon/> Close</button>
@@ -123,7 +137,9 @@ export function Builder({header}) {
         {!painted && !unavailable && <img className="poster" src="/assets/stack.jpg" width="586" height="820"
           alt="WebAssembly app connected to Storage and Reply broker above the seL4 kernel and hardware" fetchPriority="high" />}
         {unavailable ? <div className="fallback">3D needs WebGL 2. Select a layer to explore it.</div> :
-          <canvas ref={canvas} tabIndex={0} role="group" aria-label="3D system. Drag or use the left and right arrows to rotate. Home resets the view." onKeyDown={rotate}/>}
+          <canvas ref={canvas} tabIndex={0} role="group" aria-label="3D system. Drag or use the left and right arrows to rotate. Home resets the view." onKeyDown={rotate}
+            onPointerDown={input.pointer} onPointerMove={input.pointer} onPointerUp={input.pointer}
+            onPointerCancel={input.pointer} onLostPointerCapture={input.pointer} onPointerLeave={input.pointer}/>}
         {linked && <span className="dependency" role="status" aria-label="Identity supplies the caller to Storage">Identity <ArrowRightIcon aria-hidden="true"/> Storage</span>}
         <div className="labels">
           {Object.entries(layers).map(([id,layer],i)=>
@@ -135,13 +151,13 @@ export function Builder({header}) {
     <footer>
       <a className="page-link" href="#project">About Kuzelan <ArrowDownIcon aria-hidden="true"/></a>
       {!unavailable && <div className="tools">
-        {mode!=='home' && chosen.length>0 && <button disabled={!model} onClick={()=>{setCompact(false);model.replay();}} aria-label="Replay assembly"><PlayIcon/><span>Replay assembly</span></button>}
-        {turned && <button onClick={()=>model.rotate(0)} aria-label="Reset view"><ArrowCounterClockwiseIcon/><span>Reset view</span></button>}
-        <button onClick={()=>setCompact(!compact)} aria-label={compact?'Separate layers':'Bring layers together'}>
+        {mode!=='home' && chosen.length>0 && <button onClick={()=>{setCompact(false);input.send('replay');}} aria-label="Replay assembly"><PlayIcon/><span>Replay assembly</span></button>}
+        {turned && <button onClick={()=>input.send('rotate',0)} aria-label="Reset view"><ArrowCounterClockwiseIcon/><span>Reset view</span></button>}
+        <button onClick={()=>{setRequested(true);setCompact(!compact);}} aria-label={compact?'Separate layers':'Bring layers together'}>
           {compact?<ArrowsOutLineVerticalIcon/>:<ArrowsInLineVerticalIcon/>}
           <span>{compact?'Separate':'Collapse'}</span>
         </button>
-        <button disabled={!model} onClick={()=>model.rotate(.55)} aria-label="Rotate model"><ArrowsClockwiseIcon/><span>Drag to rotate</span></button>
+        <button onClick={()=>input.send('rotate',.55)} aria-label="Rotate model"><ArrowsClockwiseIcon/><span>Drag to rotate</span></button>
       </div>}
     </footer>
   </section>;

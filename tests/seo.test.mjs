@@ -48,3 +48,25 @@ test("structured data and social cards reference the published project and local
   const jpg = await readFile(new URL("assets/kuzelan-share.jpg", client));
   assert.equal(jpg.readUInt16BE(0), 0xffd8);
 });
+
+test("discovery files describe the same project and evidence as the homepage", async () => {
+  assert.match(html, /rel="ard" href="\/.well-known\/ard.json"/);
+  assert.match(html, /rel="describedby" href="\/llms.txt"/);
+  const guide = await read("llms.txt");
+  assert.match(guide, /^# Kuzelan\n/);
+  const {entries} = JSON.parse(await read(".well-known/ard.json"));
+  const entry = entries.find(e => e.identifier === "urn:air:kuzelan.org:research:overview");
+  assert.equal(entry.type, "application/ld+json");
+  assert.ok(entry.representativeQueries.length >= 2);
+  const {about} = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  for (const field of ["@type","name","url","sameAs","description"]) {
+    assert.equal(entry.data[field], about[field]);
+  }
+  const evidence = [...html.matchAll(/href="(https:\/\/github.com\/kuzelan\/kuzelan\/blob\/main\/docs\/[^"]+)"/g)];
+  assert.ok(evidence.length > 0);
+  for (const [,url] of evidence) {
+    assert.ok(entry.data.subjectOf.some(resource => resource.url === url));
+    const raw = url.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
+    assert.ok(guide.includes(`](${raw})`));
+  }
+});

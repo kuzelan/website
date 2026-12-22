@@ -66,7 +66,7 @@ function lettering() {
   return new THREE.CanvasTexture(label);
 }
 
-function contacts(parent) {
+function moduleGeometry() {
   const pins = [];
   for (let side=0;side<4;side++) {
     for(let i=0;i<15;i++) {
@@ -74,19 +74,26 @@ function contacts(parent) {
         .translate((i-7)*.107,-.236,.876).rotateY(side*Math.PI/2));
     }
   }
-  mesh(parent,mergeGeometries(pins),new THREE.MeshStandardMaterial({
-    color:0xffc644,metalness:.52,roughness:.3,emissive:0x654500,
-  }));
+  return {
+    contacts:mergeGeometries(pins),
+    chip:new RoundedBoxGeometry(1.83,heights[1],1.83,5,.056),
+    core:new THREE.CylinderGeometry(.015,.015,1,10),
+    halo:new THREE.CylinderGeometry(.044,.044,1,10),
+    pin:new THREE.CylinderGeometry(.037,.037,.021,14),
+  };
 }
 
-function serviceModule(root, texture, name) {
+function serviceModule(root, texture, name, geometry) {
   const part = new THREE.Group();
   root.add(part);
   const body = new THREE.Group();
   part.add(body);
-  const chip = plate(body,'SILICON',1.83,heights[1],.056);
+  const chip = mesh(body,geometry.chip,finish('SILICON',1.83,heights[1]));
+  chip.rotation.y=diagonal;
   chip.userData.layer = name;
-  contacts(chip);
+  mesh(chip,geometry.contacts,new THREE.MeshStandardMaterial({
+    color:0xffc644,metalness:.52,roughness:.3,emissive:0x654500,
+  }));
   // The icon sits on the front half, leaving a centred connector pad.
   stamp(body,texture,.60,.75,.225).position.z=.55;
   mesh(body,new THREE.CylinderGeometry(.245,.245,.014,40),
@@ -104,9 +111,9 @@ function serviceModule(root, texture, name) {
     beams.push(beam);
     for(let i=0;i<4;i++) {
       const x=(i-1.5)*.092, z=(i%2-.5)*.06;
-      mesh(beam,new THREE.CylinderGeometry(.015,.015,1,10),core,x,0,z);
-      mesh(beam,new THREE.CylinderGeometry(.044,.044,1,10),halo,x,0,z);
-      mesh(beam,new THREE.CylinderGeometry(.037,.037,.021,14),pins,x,-.49,z);
+      mesh(beam,geometry.core,core,x,0,z);
+      mesh(beam,geometry.halo,halo,x,0,z);
+      mesh(beam,geometry.pin,pins,x,-.49,z);
     }
   }
   return {part,body,chip,beams,name,progress:0,delay:0};
@@ -135,10 +142,11 @@ export function createStack(canvas, onPick, onTurn, onLabel, onFirstPaint) {
   hardware(tiers[3]);
   const loader = new THREE.TextureLoader();
   const textures = [wa];
+  const geometry=moduleGeometry();
   const modules = ['storage','reply','identity','network'].map(name=>{
     const image=loader.load('/assets/modules/'+name+'.svg',invalidate);
     textures.push(image);
-    return serviceModule(tiers[1],image,name);
+    return serviceModule(tiers[1],image,name,geometry);
   });
   const drawLink=createServiceLink(tiers[1]);
   const service=Object.fromEntries(modules.map(entry=>[entry.name,entry]));
@@ -262,7 +270,6 @@ export function createStack(canvas, onPick, onTurn, onLabel, onFirstPaint) {
   }
   function down(event) {
     if(event.button!==0 || drag) return;
-    canvas.setPointerCapture(event.pointerId);
     drag={x:event.clientX,y:event.clientY,id:event.pointerId,...target};
   }
   function move(event) {
@@ -296,12 +303,12 @@ export function createStack(canvas, onPick, onTurn, onLabel, onFirstPaint) {
     invalidate();
   }
   function leave(){hot=null;invalidate();}
-  const listeners={pointerdown:down,pointermove:move,pointerup:up,pointercancel:up,lostpointercapture:up,pointerleave:leave};
-  for(const [event,fn] of Object.entries(listeners)) canvas.addEventListener(event,fn);
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
   return {
+    pointerdown:down, pointermove:move, pointerup:up, pointercancel:up,
+    lostpointercapture:up, pointerleave:leave,
     replay() {
       if(reduced.matches) return;
       cable=0;
@@ -349,8 +356,12 @@ export function createStack(canvas, onPick, onTurn, onLabel, onFirstPaint) {
       disposed=true;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      for(const [event,fn] of Object.entries(listeners)) canvas.removeEventListener(event,fn);
-      scene.traverse(item=>{item.geometry?.dispose(); item.material?.dispose();});
+      const resources=new Set();
+      scene.traverse(item=>{
+        if(item.geometry) resources.add(item.geometry);
+        if(item.material) resources.add(item.material);
+      });
+      resources.forEach(resource=>resource.dispose());
       textures.forEach(texture=>texture.dispose());
       renderer.dispose();
     }

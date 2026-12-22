@@ -23,9 +23,11 @@ node --test tests/*.test.mjs
 npm run preview
 ```
 
-The build renders the homepage into `dist/client/index.html`. React adds interactivity and loads Three.js separately. The static stack image remains until the first model frame. The sharing card and loading image in `public/assets/` are captures of the model.
+The build renders the homepage into `dist/client/index.html`. React adds interactivity and loads Three.js separately. On small screens and devices with a coarse pointer, the model loads on the first builder interaction. The static stack image remains until the first model frame. The sharing card and loading image in `public/assets/` are captures of the model.
 
 The canonical URL is https://kuzelan.org/. Project and the builder share one page. Metadata lives in `index.html`, with crawler files in `public/`.
+
+Keep `public/llms.txt` and `public/.well-known/ard.json` in sync with the project links. The ARD entry describes the research and its published evidence as JSON-LD.
 
 ## Deployment
 

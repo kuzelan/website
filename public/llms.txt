@@ -1,0 +1,17 @@
+# Kuzelan
+
+> Kuzelan is an open-source research project exploring how to build an operating system from reusable services on seL4.
+
+The project asks whether a component's proof can be reused when the component becomes part of a different system. The interactive builder illustrates these ideas. It checks example connections, without running a WebAssembly app or proving a whole system correct.
+
+## Project
+
+- [Interactive system builder](https://kuzelan.org/#builder) — Assemble a photo resizer, shared notebook or weather widget.
+- [Project overview](https://kuzelan.org/#project) — How a file picker could protect access to personal files across different apps.
+- [Research repository](https://github.com/kuzelan/kuzelan) — Source code, documentation and verification work.
+
+## Research and evidence
+
+- [Data privacy proof](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/verification/M1.md) — What the proof covers for one read operation and what it assumes.
+- [seL4 proof replay](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/verification/M2.7.md) — Kernel configuration, scope and limits of the replay.
+- [Research roadmap](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/ROADMAP.md) — Milestones and open questions.
