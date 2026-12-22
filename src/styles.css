@@ -1,0 +1,83 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+:root {
+  color-scheme: dark;
+  --lime: #d9ff50;
+  --mono: "IBM Plex Mono", monospace;
+  font-family: "Inter Variable", sans-serif;
+  color: #fafafa;
+  background: #000;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .16s, background-color .16s;
+}
+button:hover, a:hover, strong { color: var(--lime) }
+strong { font-weight: inherit }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px }
+svg { width: 1.12em; height: 1.12em; flex: none }
+main { --edge: 3.25vw }
+main > section:focus { outline: none }
+header, footer { display:flex; justify-content:space-between; align-items:center }
+.brand { margin-left: -.6vw }
+.brand img { display:block; width:clamp(126px, 11.5vw, 245px); height:auto }
+nav { display:flex; gap:clamp(16px,2.45vw,52px); font-size: max(15px,1.44vw); letter-spacing:-.04em }
+nav > * { min-height:44px }
+nav a { gap:.14em }
+.page-link { font:clamp(13px,1.25vw,20px) var(--mono); min-height:44px; gap:.65em }
+.page-link svg { color:var(--lime); width:1.35em; height:1.35em }
+
+.project { padding:0 var(--edge); background:#0b0c0c }
+.project-content {
+  display:grid;
+  grid-template-columns: 46% 48%;
+  justify-content:space-between;
+  padding:clamp(64px,7.5vw,150px) 0;
+}
+.project-intro span { font:clamp(14px,1.25vw,20px) var(--mono); color:var(--lime) }
+.project h2 { margin:.38em 0 .48em; font-size:4.95vw; font-weight:630; letter-spacing:-.064em; line-height:1 }
+.project h2 strong { display:block }
+.project-intro p { max-width:35ch; font-size:clamp(20px,1.78vw,32px); line-height:1.4; letter-spacing:-.035em }
+.project-details { max-width:60ch; font-size:clamp(17px,1.33vw,22px); line-height:1.55; letter-spacing:-.015em; color:#d1d1d1 }
+.project h3 { color:white; font-size:1.48em; line-height:1.15; margin-bottom:.58em; letter-spacing:-.045em; font-weight:590 }
+.project p + h3 { margin-top:1.65em }
+.project p + p { margin-top:.8em }
+.project footer { border-top:1px solid #555; padding:1.35vw 0; gap:1em }
+.evidence { display:flex; column-gap:2.8vw; flex-wrap:wrap }
+.evidence a { min-height:44px; color:var(--lime); font-size:clamp(15px,1.25vw,20px); letter-spacing:-.025em }
+.evidence a:hover { color:white }
+@media (max-width:760px), (max-aspect-ratio:1/1) {
+  main { --edge:5vw }
+}
+@media (max-width:850px) {
+  .project-content { grid-template-columns:1fr; gap:40px; padding:50px 0; max-width:620px; margin:auto }
+  .project h2 { font-size:clamp(33px,10.9vw,72px) }
+  .project-intro p { max-width:none }
+  .project footer { flex-wrap:wrap; padding:18px 0 }
+}
+@media (max-width:650px) {
+  .brand { margin-left:-6px }
+  .brand img { width:clamp(110px,34vw,145px) }
+  .evidence { width:100%; flex-direction:column }
+  .evidence a { justify-content:space-between }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition:none !important }
+}
