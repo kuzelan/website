@@ -8,7 +8,7 @@ const root = document.getElementById("root");
 const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
 if (root.hasChildNodes()) {
   hydrateRoot(root, app);

@@ -30,34 +30,38 @@ button:hover, a:hover, strong { color: var(--lime) }
 strong { font-weight: inherit }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px }
 svg { width: 1.12em; height: 1.12em; flex: none }
-main { --edge: 3.25vw }
+/* Keep both sections aligned while their backgrounds fill the screen. */
+main { --edge: max(3.25vw, (100% - 1460px) / 2) }
 main > section:focus { outline: none }
 header, footer { display:flex; justify-content:space-between; align-items:center }
-.brand { margin-left: -.6vw }
-.brand img { display:block; width:clamp(126px, 11.5vw, 245px); height:auto }
-nav { display:flex; gap:clamp(16px,2.45vw,52px); font-size: max(15px,1.44vw); letter-spacing:-.04em }
+.brand { margin-left: max(-.6vw,-9px) }
+.brand img { display:block; width:clamp(126px, 11.5vw, 180px); height:auto }
+nav { display:flex; gap:clamp(16px,2.45vw,38px); font-size:clamp(15px,1.44vw,21px); letter-spacing:-.04em }
 nav > * { min-height:44px }
 nav a { gap:.14em }
 .page-link { font:clamp(13px,1.25vw,20px) var(--mono); min-height:44px; gap:.65em }
 .page-link svg { color:var(--lime); width:1.35em; height:1.35em }
 
 .project { padding:0 var(--edge); background:#0b0c0c }
+@media (min-width:1440px) and (aspect-ratio > 1) {
+  .project { min-height:calc(100svh - 1000px) }
+}
 .project-content {
   display:grid;
   grid-template-columns: 46% 48%;
   justify-content:space-between;
-  padding:clamp(64px,7.5vw,150px) 0;
+  padding:clamp(64px,7.5vw,116px) 0;
 }
 .project-intro span { font:clamp(14px,1.25vw,20px) var(--mono); color:var(--lime) }
-.project h2 { margin:.38em 0 .48em; font-size:4.95vw; font-weight:630; letter-spacing:-.064em; line-height:1 }
+.project h2 { margin:.38em 0 .48em; font-size:min(4.95vw,76px); font-weight:630; letter-spacing:-.064em; line-height:1 }
 .project h2 strong { display:block }
-.project-intro p { max-width:35ch; font-size:clamp(20px,1.78vw,32px); line-height:1.4; letter-spacing:-.035em }
-.project-details { max-width:60ch; font-size:clamp(17px,1.33vw,22px); line-height:1.55; letter-spacing:-.015em; color:#d1d1d1 }
+.project-intro p { max-width:35ch; font-size:clamp(20px,1.78vw,27px); line-height:1.4; letter-spacing:-.035em }
+.project-details { max-width:60ch; font-size:clamp(17px,1.33vw,20px); line-height:1.55; letter-spacing:-.015em; color:#d1d1d1 }
 .project h3 { color:white; font-size:1.48em; line-height:1.15; margin-bottom:.58em; letter-spacing:-.045em; font-weight:590 }
 .project p + h3 { margin-top:1.65em }
 .project p + p { margin-top:.8em }
-.project footer { border-top:1px solid #555; padding:1.35vw 0; gap:1em }
-.evidence { display:flex; column-gap:2.8vw; flex-wrap:wrap }
+.project footer { border-top:1px solid #555; padding:min(1.35vw,21px) 0; gap:1em }
+.evidence { display:flex; column-gap:min(2.8vw,44px); flex-wrap:wrap }
 .evidence a { min-height:44px; color:var(--lime); font-size:clamp(15px,1.25vw,20px); letter-spacing:-.025em }
 .evidence a:hover { color:white }
 @media (max-width:760px), (max-aspect-ratio:1/1) {
