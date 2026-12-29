@@ -69,4 +69,8 @@ test("discovery files describe the same project and evidence as the homepage", a
     const raw = url.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
     assert.ok(guide.includes(`](${raw})`));
   }
+  const kernel = "https://github.com/kuzelan/kernel#what-has-been-proved";
+  assert.ok(html.includes(`href="${kernel}"`));
+  assert.ok(entry.data.subjectOf.some(resource => resource.url === kernel));
+  assert.ok(guide.includes("](https://raw.githubusercontent.com/kuzelan/kernel/main/README.md)"));
 });

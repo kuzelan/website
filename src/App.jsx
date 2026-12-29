@@ -4,10 +4,11 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
 import { Builder } from "./Builder.jsx";
 
 const repo = "https://github.com/kuzelan/kuzelan";
+const docs = repo + "/blob/main/docs/";
 
-function GitHubLink({ path, children }) {
+function GitHubLink({ href, children }) {
   return (
-    <a href={path ? repo + "/blob/main/docs/" + path : repo} target="_blank" rel="noreferrer">
+    <a href={href} target="_blank" rel="noreferrer">
       {children} <ArrowUpRightIcon aria-hidden="true" />
     </a>
   );
@@ -33,9 +34,11 @@ function Project() {
       </div>
       <footer>
         <div className="evidence">
-          <GitHubLink path="verification/M1.md">Data privacy proof</GitHubLink>
-          <GitHubLink path="verification/M2.7.md">seL4 proof replay</GitHubLink>
-          <GitHubLink path="ROADMAP.md">Research roadmap</GitHubLink>
+          <GitHubLink href={docs + "verification/M1.md"}>Data privacy proof</GitHubLink>
+          <GitHubLink href={docs + "milestones/M6.md"}>Service reuse test</GitHubLink>
+          <GitHubLink href={docs + "verification/M2.7.md"}>seL4 proof replay</GitHubLink>
+          <GitHubLink href="https://github.com/kuzelan/kernel#what-has-been-proved">Kernel proofs</GitHubLink>
+          <GitHubLink href={docs + "ROADMAP.md"}>Research roadmap</GitHubLink>
         </div>
         <a className="page-link" href="#builder">Back to builder <ArrowUpIcon aria-hidden="true" /></a>
       </footer>
@@ -49,7 +52,7 @@ export function App() {
       <a className="brand" href="#builder"><img src="/assets/kuzelan.svg" width="1040" height="292" alt="Kuzelan" /></a>
       <nav>
         <a href="#project">Project</a>
-        <GitHubLink>GitHub</GitHubLink>
+        <GitHubLink href={repo}>GitHub</GitHubLink>
       </nav>
     </header>
   );

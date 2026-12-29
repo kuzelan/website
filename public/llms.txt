@@ -13,5 +13,7 @@ The project asks whether a component's proof can be reused when the component be
 ## Research and evidence
 
 - [Data privacy proof](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/verification/M1.md) — What the proof covers for one read operation and what it assumes.
+- [Service reuse test](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/milestones/M6.md) — A second application, a job queue, ran on the same read service without changing it. Tests and their limits.
 - [seL4 proof replay](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/verification/M2.7.md) — Kernel configuration, scope and limits of the replay.
+- [Kernel proofs](https://raw.githubusercontent.com/kuzelan/kernel/main/README.md) — Kuzelan Kernel is a separate early experiment that uses no seL4 code. Its proofs cover single instructions and short sequences in a processor model. There is no running kernel yet.
 - [Research roadmap](https://raw.githubusercontent.com/kuzelan/kuzelan/main/docs/ROADMAP.md) — Milestones and open questions.
