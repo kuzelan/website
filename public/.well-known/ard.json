@@ -20,7 +20,9 @@
           { "@type": "WebPage", "name": "Interactive system builder", "url": "https://kuzelan.org/#builder" },
           { "@type": "DigitalDocument", "name": "Project guide", "url": "https://kuzelan.org/llms.txt" },
           { "@type": "TechArticle", "name": "Data privacy proof", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/verification/M1.md" },
+          { "@type": "TechArticle", "name": "Service reuse test", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/milestones/M6.md" },
           { "@type": "TechArticle", "name": "seL4 proof replay", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/verification/M2.7.md" },
+          { "@type": "TechArticle", "name": "Kernel proofs", "url": "https://github.com/kuzelan/kernel#what-has-been-proved" },
           { "@type": "TechArticle", "name": "Research roadmap", "url": "https://github.com/kuzelan/kuzelan/blob/main/docs/ROADMAP.md" }
         ]
       }

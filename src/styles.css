@@ -61,6 +61,7 @@ nav a { gap:.14em }
 .project p + h3 { margin-top:1.65em }
 .project p + p { margin-top:.8em }
 .project footer { border-top:1px solid #555; padding:min(1.35vw,21px) 0; gap:1em }
+.project footer .page-link { white-space:nowrap }
 .evidence { display:flex; column-gap:min(2.8vw,44px); flex-wrap:wrap }
 .evidence a { min-height:44px; color:var(--lime); font-size:clamp(15px,1.25vw,20px); letter-spacing:-.025em }
 .evidence a:hover { color:white }
